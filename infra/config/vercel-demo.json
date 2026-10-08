@@ -1,0 +1,4 @@
+{
+  "web": { "project": "vichitra", "alias": "vichitra.vercel.app" },
+  "admin": { "project": "vichitra-admin", "alias": "vichitra-admin.vercel.app" }
+}

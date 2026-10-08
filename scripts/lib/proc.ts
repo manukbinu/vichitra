@@ -58,11 +58,11 @@ function npmCli(): string | null {
   return candidates.find((c) => existsSync(c)) ?? null;
 }
 
-export async function runNpm(args: readonly string[]): Promise<void> {
+export async function runNpm(args: readonly string[], env?: NodeJS.ProcessEnv): Promise<void> {
   const cli = npmCli();
   if (!cli)
     fail(`Cannot locate npm. Run \`npm ${args.join(' ')}\` yourself, then re-run this script.`);
   log.dim(`npm ${args.join(' ')}`);
-  const code = await runNode(cli, args, { cwd: REPO_ROOT });
+  const code = await runNode(cli, args, { cwd: REPO_ROOT, env });
   if (code !== 0) fail(`npm ${args.join(' ')} failed (exit code ${code}).`);
 }

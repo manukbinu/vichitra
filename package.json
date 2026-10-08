@@ -37,6 +37,7 @@
     "deploy:seed": "tsx scripts/deploy-seed.ts",
     "deploy:web": "tsx scripts/deploy-site.ts --app web",
     "deploy:admin": "tsx scripts/deploy-site.ts --app admin",
+    "deploy:vercel": "tsx scripts/deploy-vercel.ts",
     "deploy": "npm run verify && npm run deploy:infra && npm run deploy:web && npm run deploy:admin",
     "admin:create-user": "tsx scripts/admin-create-user.ts",
     "backup:pull": "tsx scripts/backup-pull.ts",

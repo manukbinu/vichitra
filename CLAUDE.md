@@ -43,6 +43,9 @@ Temporary-tattoo studio in Bengaluru. Brand message: **freedom to change** —
 - `npm run seed:reset` (empty production seed) · `npm run seed:demo` (demo designs + placeholder images)
 - `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` · `npm run e2e`
 - `npm run verify` — typecheck + lint + test + build + size. Run before any deploy.
+- `npm run deploy:vercel` — client demo only (not production): public site + admin in browser-only
+  demo mode (`VITE_ADMIN_DEMO=true`), with `.local-content/`, on the aliases in
+  `infra/config/vercel-demo.json`.
 
 ## Conventions
 

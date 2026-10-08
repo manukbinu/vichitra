@@ -16,6 +16,8 @@ export class AdminConfigError extends Error {
  *  - mode 'local' → devkit stand-ins, ONLY in a Vite dev build. `import.meta.env.DEV` is a
  *    compile-time constant, so production builds drop the local branch and its module
  *    entirely (test/dist.test.ts greps dist/ to prove it).
+ *  - mode 'demo'  → browser-only client preview, ONLY in a build made with
+ *    VITE_ADMIN_DEMO=true (also a compile-time constant).
  */
 export async function createAdapters(config: AdminRuntimeConfig): Promise<Adapters> {
   if (config.mode === 'local') {
@@ -26,6 +28,14 @@ export async function createAdapters(config: AdminRuntimeConfig): Promise<Adapte
     throw new AdminConfigError(
       'This admin build cannot run in local mode. Deploy it with `npm run deploy:admin`.',
     );
+  }
+
+  if (config.mode === 'demo') {
+    if (import.meta.env.VITE_ADMIN_DEMO === 'true') {
+      const { createDemoAdapters } = await import('./demo');
+      return createDemoAdapters(config);
+    }
+    throw new AdminConfigError('This admin build cannot run in demo mode.');
   }
 
   const [{ CognitoAuth }, { S3ContentStore }, { createCloudFrontInvalidator }] = await Promise.all([

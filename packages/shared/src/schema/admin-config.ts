@@ -8,7 +8,8 @@ import { z } from 'zod';
 export const AdminRuntimeConfig = z
   .object({
     schemaVersion: z.literal(1),
-    mode: z.enum(['aws', 'local']),
+    /** 'demo' = hosted browser-only client preview (admin built with VITE_ADMIN_DEMO=true). */
+    mode: z.enum(['aws', 'local', 'demo']),
     region: z.string(),
     userPoolId: z.string(),
     userPoolClientId: z.string(),

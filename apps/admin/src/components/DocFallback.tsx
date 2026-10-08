@@ -101,7 +101,7 @@ function NotInitialised({ kind }: { kind: DocKind }) {
       <p className="mt-1 text-[15px] text-muted-foreground">
         “{DOC_NAMES[kind]}” ({DOC_KEYS[kind]}) has not been created yet.
       </p>
-      {config.mode === 'local' ? (
+      {config.mode !== 'aws' ? (
         <Button
           variant="primary"
           className="mt-4"
