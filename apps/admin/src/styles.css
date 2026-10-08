@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+ * Admin design tokens. Light, warm "bone" UI that stays readable in sunlight on a phone.
+ * Primary actions use the logo gradient (#E8402A → #F7941D) with near-black text, which
+ * keeps WCAG AA contrast across the whole gradient (white text would fail on the orange end).
+ */
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-background: #fbf8f5;
+  --color-foreground: #1f1915;
+  --color-card: #ffffff;
+  --color-muted: #f4eee8;
+  --color-muted-foreground: #6b5e55;
+  --color-border: #e6ddd4;
+  --color-input: #a39385;
+  --color-ring: #e8402a;
+  --color-accent: #fdf1e7;
+
+  --color-brand-from: #e8402a;
+  --color-brand-to: #f7941d;
+  --color-brand-ink: #1a0e08;
+  --color-link: #a8321c;
+
+  --color-destructive: #b42318;
+  --color-success: #157a4a;
+  --color-success-soft: #e7f5ed;
+  --color-warning: #8a4b00;
+  --color-warning-soft: #fff4e5;
+  --color-info: #1d4f91;
+  --color-info-soft: #eaf1fb;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  /* iOS zooms into inputs below 16px; keep form controls at 16px on phones. */
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, var(--color-brand-from), var(--color-brand-to));
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(135deg, var(--color-brand-from), var(--color-brand-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility no-callout {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
