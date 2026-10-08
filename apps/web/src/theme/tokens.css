@@ -1,0 +1,104 @@
+/*
+ * Design tokens. Three skins keyed by [data-theme] on <html> (set before first paint by
+ * public/boot.js) or on any element that wants to wear another skin (category portals).
+ * Every text/background pair below is WCAG 2.2 AA — enforced by test/tokens.test.ts.
+ * Colours are code constants on purpose: the admin edits words and images, not contrast.
+ */
+:root {
+  /* Brand constants (never themed). The logo keeps its own gradient. */
+  --brand-red: #e8402a;
+  --brand-amber: #f7941d;
+  --brand-gradient: linear-gradient(135deg, var(--brand-red), var(--brand-amber));
+  --wa-green: #25d366;
+  --wa-ink: #0b0907;
+
+  --font-display: 'Instrument Serif', 'Instrument Serif Fallback', 'Times New Roman', serif;
+  --font-body: 'Manrope Variable', 'Manrope Fallback', system-ui, sans-serif;
+  --font-deva: 'Vi Devanagari', 'Noto Serif Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', serif;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+  --step-3: clamp(2.2rem, 1.6rem + 3vw, 4rem);
+  --step-4: clamp(2.9rem, 1.8rem + 6vw, 7rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: clamp(3.5rem, 2.5rem + 5vw, 7rem);
+
+  --radius-s: 0.5rem;
+  --radius-m: 1rem;
+  --radius-l: 1.75rem;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-ink: cubic-bezier(0.65, 0, 0.35, 1);
+  --container: 78rem;
+  --gutter: clamp(1rem, 0.6rem + 2.4vw, 2.5rem);
+  --header-h: 4rem;
+}
+
+/* Agni — fire. Default when no theme attribute is present. */
+:root,
+[data-theme='agni'] {
+  --bg: #0f0805;
+  --bg-elev: #1a0f09;
+  --bg-elev-2: #261710;
+  --text: #fff1e4;
+  --text-muted: #d2b49b;
+  --accent: #f7941d;
+  --accent-2: #ff8a63;
+  /* CTA gradient starts from a lifted brand red so the dark label stays ≥ 4.5:1 end to end. */
+  --cta-bg-from: #ee5530;
+  --cta-bg-to: #f7941d;
+  --cta-bg: linear-gradient(100deg, var(--cta-bg-from), var(--cta-bg-to));
+  --cta-fg: #140803;
+  --focus: #ffd08a;
+  --line: rgb(255 241 228 / 0.14);
+  --glow: rgb(247 148 29 / 0.38);
+  --display-ink: linear-gradient(100deg, #ff7a4d 0%, #f7941d 55%, #ffc46b 100%);
+}
+
+/* Chandra — moon. */
+[data-theme='chandra'] {
+  --bg: #0a0e1c;
+  --bg-elev: #11172b;
+  --bg-elev-2: #19213c;
+  --text: #eef1fa;
+  --text-muted: #aab4d2;
+  --accent: #d9e0f0;
+  --accent-2: #a9bdf5;
+  --cta-bg-from: #f2f4fa;
+  --cta-bg-to: #c9d3ea;
+  --cta-bg: linear-gradient(100deg, var(--cta-bg-from), var(--cta-bg-to));
+  --cta-fg: #0a0e1c;
+  --focus: #a9c7ff;
+  --line: rgb(238 241 250 / 0.14);
+  --glow: rgb(169 189 245 / 0.32);
+  --display-ink: linear-gradient(100deg, #ffffff 0%, #d9e0f0 50%, #a9bdf5 100%);
+}
+
+/* Kaal — time. Also the 404 skin. */
+[data-theme='kaal'] {
+  --bg: #060505;
+  --bg-elev: #110d0c;
+  --bg-elev-2: #1b1514;
+  --text: #eae2d3;
+  --text-muted: #b3a895;
+  --accent: #ec5a70;
+  --accent-2: #d4b77c;
+  --cta-bg-from: #c21a36;
+  --cta-bg-to: #c21a36;
+  --cta-bg: #c21a36;
+  --cta-fg: #fff6ee;
+  --focus: #f7a1ae;
+  --line: rgb(234 226 211 / 0.14);
+  --glow: rgb(194 26 54 / 0.45);
+  --display-ink: linear-gradient(100deg, #ec5a70 0%, #f08a7a 45%, #d4b77c 100%);
+}

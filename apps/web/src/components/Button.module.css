@@ -1,0 +1,119 @@
+/* Shared button/link styles. Min target 44×44 px (WCAG 2.5.8 asks 24; we give thumbs more). */
+.btn {
+  --btn-h: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: var(--btn-h);
+  padding: 0.7rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn svg {
+  flex: none;
+}
+
+.primary {
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.06) inset,
+    0 10px 30px -12px var(--glow);
+}
+
+@media (hover: hover) {
+  .primary:hover {
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.12) inset,
+      0 16px 44px -12px var(--glow);
+    transform: translateY(-1px);
+  }
+
+  .secondary:hover {
+    border-color: var(--text);
+    background: rgb(255 255 255 / 0.04);
+  }
+
+  .whatsapp:hover {
+    background: #3ee07b;
+  }
+}
+
+.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+  border-color: color-mix(in srgb, var(--text) 32%, transparent);
+}
+
+.whatsapp {
+  background: var(--wa-green);
+  color: var(--wa-ink);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--text);
+  padding-inline: 0.75rem;
+}
+
+.small {
+  --btn-h: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.large {
+  --btn-h: 3.5rem;
+  padding: 0.9rem 1.75rem;
+  font-size: 1.0625rem;
+}
+
+.block {
+  width: 100%;
+}
+
+/* Inline text link with an arrow that nudges on hover. */
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.textLink svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.textLink:hover svg {
+  transform: translateX(4px);
+}
+
+.textLink:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}

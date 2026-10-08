@@ -1,0 +1,68 @@
+.wrap {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-4);
+  min-height: 78dvh;
+  padding-block: var(--space-8);
+  text-align: center;
+}
+
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 14rem;
+  aspect-ratio: 1;
+}
+
+/* The mark slowly wears off and returns: the 404 joke, told by motion. */
+.mark {
+  position: relative;
+  animation: fade 6s var(--ease-out) infinite alternate;
+}
+
+@keyframes fade {
+  from {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  to {
+    opacity: 0.18;
+    filter: blur(2px) grayscale(1);
+  }
+}
+
+.code {
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 750;
+  letter-spacing: 0.4em;
+}
+
+.heading {
+  max-width: 16ch;
+  font-size: var(--step-3);
+}
+
+.body {
+  max-width: 42ch;
+  color: var(--text-muted);
+  font-size: var(--step-1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    animation: none;
+    opacity: 0.6;
+  }
+}

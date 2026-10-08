@@ -1,0 +1,32 @@
+.splash {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+}
+
+.mark {
+  width: 4.5rem;
+  height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 0 24px var(--glow));
+  animation: breathe 1.8s ease-in-out 0.25s infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    opacity: 0.8;
+    animation: none;
+  }
+}

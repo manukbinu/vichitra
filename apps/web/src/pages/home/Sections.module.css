@@ -1,0 +1,373 @@
+/* ---------- Manifesto ---------- */
+.manifesto {
+  padding-block: var(--space-8) 0;
+}
+
+.manifestoGrid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.index {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.2em;
+}
+
+.index::after {
+  content: '';
+  flex: 0 0 3rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.manifestoHeading {
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 750;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.manifestoBody {
+  margin-top: var(--space-4);
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 56rem) {
+  .manifestoGrid {
+    grid-template-columns: 10rem 1fr;
+  }
+
+  .index {
+    align-self: start;
+    padding-top: 0.25rem;
+  }
+}
+
+/* ---------- Portals ---------- */
+.portals {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.portal {
+  color: var(--text);
+}
+
+.portalInner {
+  height: 100%;
+}
+
+.portalLink {
+  position: relative;
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 0 0 1px var(--line) inset;
+  transition:
+    box-shadow 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+
+.portalLink:hover {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent) inset,
+    0 30px 70px -40px var(--glow);
+}
+
+.portalMedia {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: radial-gradient(70% 70% at 50% 60%, var(--glow), transparent 70%), var(--bg-elev);
+}
+
+.portalImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease-out);
+}
+
+.portalLink:hover .portalImg {
+  transform: scale(1.05);
+}
+
+.portalDeva {
+  color: var(--accent);
+  font-size: clamp(4.5rem, 16vw, 7.5rem);
+  line-height: 1;
+  text-shadow: 0 0 40px var(--glow);
+  transition: transform 1s var(--ease-out);
+}
+
+.portalLink:hover .portalDeva {
+  transform: scale(1.06);
+}
+
+.portalText {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  background: var(--bg-elev);
+}
+
+.portalMeaning {
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.portalName {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1;
+}
+
+.portalTagline {
+  max-width: 34ch;
+  color: var(--text-muted);
+}
+
+.portalGo {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.portalLink:hover .portalGo {
+  transform: rotate(-45deg);
+}
+
+@media (min-width: 56rem) {
+  .portals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .portalMedia {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* ---------- Featured rail ---------- */
+.rail {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter) var(--space-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.railItem {
+  flex: none;
+  height: clamp(18rem, 55vw, 26rem);
+  max-width: 80vw;
+  scroll-snap-align: start;
+}
+
+/* ---------- How it works ---------- */
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--bg-elev);
+}
+
+.stepIcon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--bg-elev-2);
+  color: var(--accent);
+}
+
+.stepNo {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1;
+}
+
+.stepTitle {
+  margin-top: var(--space-5);
+  font-size: var(--step-2);
+}
+
+.stepBody {
+  margin-top: var(--space-2);
+  color: var(--text-muted);
+}
+
+@media (min-width: 40rem) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 72rem) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Why temporary ---------- */
+.why {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.card {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--line);
+}
+
+.cardTitle {
+  font-size: var(--step-2);
+}
+
+.cardBody {
+  margin-top: var(--space-2);
+  max-width: 44ch;
+  color: var(--text-muted);
+}
+
+@media (min-width: 56rem) {
+  .why {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+}
+
+/* ---------- Events strip ---------- */
+.events {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.more {
+  margin-top: var(--space-5);
+}
+
+@media (min-width: 56rem) {
+  .events {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Instagram ---------- */
+.insta {
+  padding-block: var(--space-8) 0;
+}
+
+.instaCard {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  padding: clamp(1.5rem, 1rem + 4vw, 4rem);
+  border-radius: var(--radius-l);
+  background: radial-gradient(80% 120% at 100% 0%, var(--glow), transparent 60%), var(--bg-elev);
+  overflow: hidden;
+}
+
+.instaCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--brand-gradient);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.instaHandle {
+  color: var(--accent);
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.instaHeading {
+  margin-top: var(--space-2);
+  font-size: var(--step-3);
+}
+
+.instaBody {
+  margin-top: var(--space-3);
+  max-width: 44ch;
+  color: var(--text-muted);
+}
+
+@media (min-width: 56rem) {
+  .instaCard {
+    grid-template-columns: 1fr auto;
+  }
+}

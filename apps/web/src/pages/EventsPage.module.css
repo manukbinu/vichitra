@@ -1,0 +1,141 @@
+.page {
+  padding-block: clamp(2rem, 1rem + 5vw, 5rem) 0;
+}
+
+.head {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+
+.title {
+  max-width: 14ch;
+  font-size: clamp(3rem, 1.8rem + 6vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.intro {
+  max-width: 52ch;
+  color: var(--text-muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-l);
+  background: var(--bg-elev);
+}
+
+.emptyText {
+  max-width: 36ch;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.15;
+}
+
+.group {
+  margin-bottom: var(--space-7);
+}
+
+.groupHeading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 750;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.groupHeading::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+@media (min-width: 56rem) {
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.past {
+  border-top: 1px solid var(--line);
+}
+
+.pastSummary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding-block: var(--space-4);
+  list-style: none;
+  cursor: pointer;
+}
+
+.pastSummary::-webkit-details-marker {
+  display: none;
+}
+
+.pastSummary::after {
+  content: '+';
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.past[open] .pastSummary::after {
+  content: '–';
+}
+
+.pastHeading {
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 750;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding-inline: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.past .list {
+  padding-bottom: var(--space-5);
+  opacity: 0.85;
+}

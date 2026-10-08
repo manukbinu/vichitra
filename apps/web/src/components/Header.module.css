@@ -1,0 +1,165 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.wordmark {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.desktopNav {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.navLink:hover {
+  color: var(--text);
+}
+
+.navLink[aria-current='page'] {
+  color: var(--text);
+  background: var(--bg-elev-2);
+}
+
+.navDeva {
+  font-size: 0.95em;
+  color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.menuButton {
+  display: inline-grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+}
+
+.panel {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelList {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: var(--space-5) var(--space-4);
+  margin: 0;
+}
+
+.panelList .navLink {
+  width: 100%;
+  padding: 0.65rem 0.25rem;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.panelList .navLink[aria-current='page'] {
+  background: none;
+  color: var(--accent);
+}
+
+.panelActions {
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-6);
+}
+
+@media (max-width: 23rem) {
+  .wordmark {
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+  }
+
+  .book {
+    display: none;
+  }
+}
+
+@media (min-width: 62rem) {
+  .desktopNav {
+    display: block;
+  }
+
+  .menuButton,
+  .panel {
+    display: none !important;
+  }
+
+  .brand {
+    margin-right: 0;
+  }
+
+  .desktopNav {
+    margin-inline: auto;
+  }
+}

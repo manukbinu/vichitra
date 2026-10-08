@@ -1,0 +1,36 @@
+.outer {
+  container-type: inline-size;
+}
+
+.grid {
+  --gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem);
+  --col: calc((100cqi - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  position: absolute;
+  left: calc(var(--x) * (var(--col) + var(--gap)));
+  top: calc(var(--y) * var(--col) + var(--n) * var(--gap));
+  width: var(--col);
+  height: calc(var(--a) * var(--col));
+}
+
+/* No container units (old browsers): a simple, still shift-free grid. */
+@supports not (width: 1cqi) {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: var(--gap);
+    height: auto !important;
+  }
+
+  .cell {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+}

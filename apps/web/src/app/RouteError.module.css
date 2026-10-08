@@ -1,0 +1,23 @@
+.wrap {
+  display: grid;
+  align-content: center;
+  gap: var(--space-4);
+  min-height: 80dvh;
+  padding-block: var(--space-8);
+}
+
+.heading {
+  font-size: var(--step-3);
+}
+
+.body {
+  max-width: 44ch;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}

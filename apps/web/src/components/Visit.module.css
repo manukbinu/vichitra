@@ -1,0 +1,109 @@
+.visit {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.heading {
+  font-size: var(--step-3);
+}
+
+.body {
+  max-width: 46ch;
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+}
+
+.block {
+  margin-top: var(--space-5);
+}
+
+.label {
+  margin-bottom: var(--space-2);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.address {
+  display: grid;
+  font-style: normal;
+}
+
+.hours {
+  display: grid;
+  max-width: 24rem;
+  margin: 0;
+}
+
+.hoursRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.hoursRow dd {
+  margin: 0;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--bg-elev);
+  max-width: 46ch;
+}
+
+.facade,
+.map {
+  width: 100%;
+  min-height: 18rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+
+.facade {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background:
+    radial-gradient(circle at 50% 40%, var(--glow), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 31px, var(--line) 31px 32px),
+    repeating-linear-gradient(90deg, transparent 0 31px, var(--line) 31px 32px), var(--bg-elev);
+  color: var(--accent);
+  text-align: center;
+}
+
+.facadeActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.mapNote {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.map {
+  aspect-ratio: 4 / 3;
+  background: var(--bg-elev);
+}
+
+@media (min-width: 56rem) {
+  .visit {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
