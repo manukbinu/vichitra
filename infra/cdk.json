@@ -1,0 +1,6 @@
+{
+  "app": "npx tsx bin/vichitra.ts",
+  "context": {
+    "stage": "prod"
+  }
+}

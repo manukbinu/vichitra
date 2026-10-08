@@ -1,0 +1,91 @@
+{
+  "name": "vichitra-ink",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Vichitra Ink — temporary tattoo studio website (vichitra) + admin portal. React + Vite, AWS S3/CloudFront, Cognito. No database.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.11 <27"
+  },
+  "workspaces": [
+    "packages/shared",
+    "packages/devkit",
+    "apps/web",
+    "apps/admin",
+    "infra"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n web,admin -c magenta,cyan \"npm:dev:web\" \"npm:dev:admin\"",
+    "dev:web": "npm run dev -w @vichitra/web",
+    "dev:admin": "npm run dev -w @vichitra/admin",
+    "build": "npm run build -w @vichitra/web && npm run build -w @vichitra/admin",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p scripts/tsconfig.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "size": "size-limit",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run build && npm run size",
+    "seed:reset": "tsx scripts/seed-reset.ts",
+    "seed:demo": "tsx scripts/seed-reset.ts --demo",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "bootstrap": "tsx scripts/bootstrap.ts",
+    "deploy:infra": "tsx scripts/deploy-infra.ts",
+    "deploy:seed": "tsx scripts/deploy-seed.ts",
+    "deploy:web": "tsx scripts/deploy-site.ts --app web",
+    "deploy:admin": "tsx scripts/deploy-site.ts --app admin",
+    "deploy": "npm run verify && npm run deploy:infra && npm run deploy:web && npm run deploy:admin",
+    "admin:create-user": "tsx scripts/admin-create-user.ts",
+    "backup:pull": "tsx scripts/backup-pull.ts",
+    "content:restore": "tsx scripts/content-restore.ts",
+    "cert:status": "tsx scripts/cert-status.ts"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-cloudformation": "^3.1147.0",
+    "@aws-sdk/client-cloudfront": "^3.1147.0",
+    "@aws-sdk/client-cognito-identity-provider": "^3.1147.0",
+    "@aws-sdk/client-acm": "^3.1147.0",
+    "@aws-sdk/client-s3": "^3.1147.0",
+    "@axe-core/playwright": "^4.13.0",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.63.0",
+    "@size-limit/file": "^14.1.0",
+    "@types/mime-types": "^3.0.1",
+    "@types/node": "^24.0.0",
+    "concurrently": "^10.0.5",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.13.0",
+    "lint-staged": "^17.6.0",
+    "mime-types": "^3.0.2",
+    "prettier": "^3.9.9",
+    "simple-git-hooks": "^2.14.0",
+    "size-limit": "^14.1.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.1",
+    "vitest": "^4.1.11"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,cjs}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{json,md,css,html,yml}": [
+      "prettier --write"
+    ]
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "simple-git-hooks@2.14.0": true
+  }
+}

@@ -1,0 +1,8 @@
+[
+  {
+    "name": "web initial JS",
+    "path": "apps/web/dist/assets/index-*.js",
+    "limit": "120 KB",
+    "gzip": true
+  }
+]

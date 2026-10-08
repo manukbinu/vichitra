@@ -1,0 +1,21 @@
+{
+  "stage": "prod",
+  "account": "",
+  "region": "ap-south-1",
+  "nameSuffix": "gosfgz",
+  "budgetEmail": "",
+  "budgetUsd": 5,
+  "domain": {
+    "enabled": false,
+    "apex": "",
+    "adminHost": "",
+    "certificateArn": "",
+    "useRoute53": false,
+    "hostedZoneId": ""
+  },
+  "extraAdminOrigins": [],
+  "contentNoncurrentDays": 365,
+  "contentNoncurrentKeep": 30,
+  "mediaNoncurrentDays": 90,
+  "refreshTokenDays": 30
+}
